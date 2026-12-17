@@ -36,9 +36,10 @@ jobs:
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
       run: |
-        pytest
-        rc=$?
         # exit code 5 = no tests collected; this repo ships no test suite yet,
-        # treat that as a pass instead of failing the build
+        # treat that as a pass instead of failing the build (note: bash -e is
+        # active, so pytest must not be the bare failing command)
+        rc=0
+        pytest || rc=$?
         if [ $rc -eq 5 ]; then echo "No tests collected — skipping"; exit 0; fi
         exit $rc
