@@ -4,6 +4,7 @@ import json
 import requests
 import pandas as pd
 import numpy as np
+import streamlit as st
 from datetime import datetime, timedelta
 from dotenv import load_dotenv
 import ccxt
